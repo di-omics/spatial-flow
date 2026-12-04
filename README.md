@@ -28,7 +28,7 @@ npm run seed    # creates the SQLite DB and fills it with synthetic data
 npm run dev     # http://localhost:3000
 ```
 
-Zero external infrastructure - the data store is a local SQLite file.
+Needs Node.js 20.19+, 22.13+ or 24+, the versions every package in the lockfile accepts. Zero external infrastructure - the data store is a local SQLite file.
 
 ## The 3 modules
 
