@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    name: build the demo and open every page
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Fill the database with synthetic data
+        run: npm run seed
+      - name: Build
+        run: npm run build
+      - name: Every page answers
+        run: |
+          npm start -- -p 3100 > server.log 2>&1 &
+          curl -sSf --retry 20 --retry-delay 1 --retry-connrefused -o /dev/null http://localhost:3100/
+          for page in / /command-center /tma-planner /imaging-qc; do
+            curl -sSf -o /dev/null -w "$page %{http_code}\n" "http://localhost:3100$page"
+          done
