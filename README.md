@@ -1,5 +1,7 @@
 # SpatialFlow
 
+[![ci](https://github.com/di-omics/spatial-flow/actions/workflows/ci.yml/badge.svg)](https://github.com/di-omics/spatial-flow/actions/workflows/ci.yml)
+
 **Automated operations for a high-throughput spatial-biology wet lab - demo.**
 
 SpatialFlow is a clickable demo of an operations platform for a lab that profiles
