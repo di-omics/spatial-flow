@@ -26,7 +26,7 @@ export async function getCommandCenterData() {
   const coreBySpec = new Map(coreCounts.map((c) => [c.specimenId, c._count._all]));
 
   const thisWeek = specimens.filter(
-    (s) => now - new Date(s.sourceDate).getTime() < 7 * DAY
+    (s) => now - new Date(s.sourceDate).getTime() <= 7 * DAY
   ).length;
 
   // 12-week throughput (specimens accessioned per week).
