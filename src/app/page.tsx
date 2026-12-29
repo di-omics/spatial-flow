@@ -35,7 +35,7 @@ const MODULES = [
     href: "/imaging-qc",
     icon: ScanEye,
     title: "Imaging QC",
-    desc: "Auto-score every core across mIF, H&E and spatial transcriptomics, triage what needs review, and approve batches in one click.",
+    desc: "Review every core across mIF, H&E and spatial transcriptomics, triage what needs review, and approve batches in one click.",
   },
 ];
 

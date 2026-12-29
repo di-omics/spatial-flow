@@ -1,6 +1,7 @@
-// Single source of truth for the product name. Rename the demo here.
+// App name and tagline.
 export const APP_NAME = "SpatialFlow";
-export const APP_TAGLINE = "Automated operations for high-throughput spatial biology";
+export const APP_TAGLINE =
+  "A clickable demo of lab-operations software for spatial biology. Synthetic data only";
 
 // Pipeline stages, in order. A specimen sits in exactly one stage at a time.
 export const STAGES = [

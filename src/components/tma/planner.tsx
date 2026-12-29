@@ -393,8 +393,7 @@ export function Planner({ pool }: { pool: PoolSpecimen[] }) {
         </Card>
         <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <RotateCcw className="size-3" />
-          The optimizer runs in TypeScript for this demo. In production it would be a
-          Python/FastAPI service alongside the scientific stack.
+          The optimizer runs in TypeScript, so it executes live in the browser.
         </p>
       </div>
     </div>

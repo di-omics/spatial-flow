@@ -6,8 +6,6 @@
 // Control cores are inserted at a fixed cadence.
 //
 // This runs in TypeScript for the demo so it can execute live in the browser.
-// In production this optimizer would be ported to a Python/FastAPI service to
-// sit alongside the scientific stack (numpy/scipy), exposed over an API.
 
 import { mulberry32 } from "./utils";
 

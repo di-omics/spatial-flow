@@ -11,13 +11,17 @@ function effectiveVerdict(q: { verdict: string; overrideVerdict: string | null }
 // Command Center
 // ---------------------------------------------------------------------------
 export async function getCommandCenterData() {
-  const now = Date.now();
   const [specimens, runs, qc, coreCounts] = await Promise.all([
     prisma.specimen.findMany({ orderBy: { sourceDate: "desc" } }),
     prisma.assayRun.findMany(),
     prisma.qCResult.findMany({ select: { verdict: true, overrideVerdict: true } }),
     prisma.core.groupBy({ by: ["specimenId"], _count: { _all: true } }),
   ]);
+
+  // Synthetic dates are pinned by the seed, so count weeks back from the newest specimen.
+  const now = specimens.length
+    ? new Date(specimens[0].sourceDate).getTime() + DAY
+    : Date.now();
 
   const coreBySpec = new Map(coreCounts.map((c) => [c.specimenId, c._count._all]));
 
@@ -104,7 +108,7 @@ function throughputDelta(t: { count: number }[]) {
   if (t.length < 4) return 0;
   const recent = t.slice(-3).reduce((s, x) => s + x.count, 0) / 3;
   const prior = t.slice(-6, -3).reduce((s, x) => s + x.count, 0) / 3;
-  if (prior === 0) return 100;
+  if (prior === 0) return recent === 0 ? 0 : 100;
   return Math.round(((recent - prior) / prior) * 100);
 }
 
